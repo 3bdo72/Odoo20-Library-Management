@@ -1,0 +1,9 @@
+from odoo import models, fields
+
+class LibraryCategory(models.Model):
+    _name = 'library.category'
+    _description = 'Library Category'
+
+    name = fields.Char(string='Category', required=True)
+    color = fields.Integer()
+    book_ids = fields.Many2many('library.book', 'library_book_category_rel', 'category_ids', 'book_id', string='Books')

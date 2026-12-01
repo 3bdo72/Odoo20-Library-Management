@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- View library.category View List -->
+    <record id="view_library_category_list" model="ir.ui.view">
+        <field name="name">view.library.category.list</field>
+        <field name="model">library.category</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="book_ids"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- View library.category form -->
+    <record id="view_library_category_form" model="ir.ui.view">
+        <field name="name">view.library.category.form</field>
+        <field name="model">library.category</field>
+        <field name="arch" type="xml">
+            <form string="Library Category">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1>
+                            <field name="name" placeholder="Name..."/>
+                        </h1>
+                    </div>
+                    <group>
+                        <field name="color"/>
+                        <field name="book_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+
+    <!-- Action library.category -->
+    <record id="library_category_action" model="ir.actions.act_window">
+        <field name="name">Categories</field>
+        <field name="res_model">library.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="library_category_menu"
+        name="Categories"
+        action="library_category_action"
+        parent="library_root_menu"/>
+</odoo>

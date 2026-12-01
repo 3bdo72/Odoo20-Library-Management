@@ -13,6 +13,8 @@
                 <field name="published_date"/>
                 <field name="pages"/>
                 <field name="active"/>
+                <field name="category_ids"/>
+                <field name="status"/>
             </list>
         </field>
     </record>
@@ -31,12 +33,14 @@
                         </h1>
                     </div>
                     <group>
-                        <group name="basic_info" string="Basic Info.">
+                        <group name="basic_info" string="Basic Info">
                             <field name="author_ids" widget="many2many_tags"/>
                             <field name="isbn"/>
                             <field name="published_date"/>
                             <field name="pages"/>
                             <field name="active"/>
+                            <field name="category_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+                            <field name="status"/>
                         </group>
                     </group>
                 </sheet>

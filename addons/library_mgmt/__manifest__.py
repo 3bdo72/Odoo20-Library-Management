@@ -10,7 +10,8 @@
         "security/ir.access.csv",
         "views/base_menu.xml",
         "views/library_author_views.xml",
-        "views/library_book_views.xml"
+        "views/library_book_views.xml",
+        "views/library_category_views.xml"
     ],
     'installable': True,
     'application': True,

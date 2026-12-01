@@ -10,3 +10,15 @@ class LibraryBook(models.Model):
     published_date = fields.Date()
     pages = fields.Integer()
     active = fields.Boolean(default=True)
+    category_ids = fields.Many2many(
+        'library.category',
+        'library_book_category_rel',
+        'book_id',
+        'category_ids',
+        string='Categories',
+    )
+    status = fields.Selection([
+        ('available', 'Available'),
+        ('borrowed', 'Borrowed'),
+        ('lost', 'Lost')
+    ], default='available', string='Status')
