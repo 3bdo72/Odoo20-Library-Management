@@ -12,6 +12,7 @@
                 <field name="isbn"/>
                 <field name="published_date"/>
                 <field name="pages"/>
+                <field name="author_count"/>
                 <field name="active"/>
                 <field name="category_ids"/>
                 <field name="status"/>
@@ -38,6 +39,8 @@
                             <field name="isbn"/>
                             <field name="published_date"/>
                             <field name="pages"/>
+                            <field name="author_count"/>
+                            <field name="age_years"/>
                             <field name="active"/>
                             <field name="category_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
                             <field name="status"/>
