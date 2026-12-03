@@ -1,6 +1,5 @@
 from odoo import fields, models, api
-from odoo.exceptions import UserError
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 
 
 class LibraryLoan(models.Model):
@@ -17,6 +16,11 @@ class LibraryLoan(models.Model):
         string='State',
     )
 
+    @api.depends('book_id.name', 'borrower')
+    def _compute_display_name(self):
+        for loan in self:
+            loan.display_name = f"{loan.book_id.name or ''} - {loan.borrower or ''}"
+
     def action_borrow(self):
         for loan in self:
             if loan.book_id.status != 'available':
@@ -27,15 +31,15 @@ class LibraryLoan(models.Model):
 
     def action_return(self):
         for loan in self:
+            if loan.state != 'borrowed':
+                raise UserError('Only a borrowed loan can be returned.')
             loan.book_id.status = 'available'
             loan.return_date = fields.Date.today()
             loan.state = 'returned'
         return True
-
 
     @api.constrains('book_id')
     def _check_book_available(self):
         for loan in self:
             if loan.state == 'draft' and loan.book_id.status != 'available':
                 raise ValidationError('This book is not available for loan.')
-
