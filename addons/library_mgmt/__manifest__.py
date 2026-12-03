@@ -5,8 +5,9 @@
     'summary': 'Manage books, members and loans in a library',
     'author': 'Abdelrahman Soliman',
     'license': 'LGPL-3',
-    'depends': ['base'],
+    'depends': ['base', 'mail'],
     "data": [
+        "security/library_security.xml",
         "security/ir.access.csv",
         "views/base_menu.xml",
         "views/library_author_views.xml",

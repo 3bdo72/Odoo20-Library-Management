@@ -10,7 +10,9 @@
                 <field name="name"/>
                 <field name="country"/>
                 <field name="birth_date"/>
-                <field name="book_ids"/>
+                <field name="book_count"/>
+                <field name="email"/>
+                <field name="active"/>
             </list>
         </field>
     </record>
@@ -20,22 +22,49 @@
         <field name="name">view.library.author.form</field>
         <field name="model">library.author</field>
         <field name="arch" type="xml">
-            <form string="Library Author">
+            <form string="Author">
                 <sheet>
-                    <div class="oe_title">
-                        <label for="name"/>
-                        <h1>
-                            <field name="name" placeholder="Author's Name..."/>
-                        </h1>
+                    <field name="active" invisible="1"/>
+                    <div class="d-flex align-items-start gap-3 mb-3">
+                        <field name="image_1920" widget="image" class="oe_avatar"/>
+                        <div class="flex-grow-1">
+                            <div class="oe_title">
+                                <h1>
+                                    <field name="name" placeholder="Author name..."/>
+                                </h1>
+                                <div>
+                                    <field name="email" widget="email" placeholder="Author email"/>
+                                </div>
+                                <div>
+                                    <field name="website" widget="url" placeholder="Author website"/>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <group>
-                        <group name="basic_info" string="Basic Info.">
+                        <group name="author_profile" string="Author Profile">
                             <field name="country"/>
                             <field name="birth_date"/>
-                            <field name="book_ids" widget="many2many_tags"/>
+                            <field name="death_date"/>
+                        </group>
+                        <group name="library_summary" string="Library">
+                            <field name="book_count" readonly="1"/>
+                            <field name="active"/>
                         </group>
                     </group>
+                    <notebook>
+                        <page string="Biography" name="biography">
+                            <field name="biography" nolabel="1" placeholder="Write a short biography..."/>
+                        </page>
+                        <page string="Books" name="books">
+                            <field name="book_ids" widget="many2many_tags" placeholder="Add books by this author..."/>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes" nolabel="1" placeholder="Internal library notes..."/>
+                        </page>
+                    </notebook>
                 </sheet>
+                <chatter/>
             </form>
         </field>
     </record>
@@ -53,5 +82,6 @@
         id="author_menu"
         name="Authors"
         action="library_author_action"
-        parent="library_root_menu"/>
+        parent="library_root_menu"
+        groups="base.group_user"/>
 </odoo>
