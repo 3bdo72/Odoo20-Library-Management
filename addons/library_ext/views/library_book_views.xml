@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- View library.book form -->
+    <record id="view_library_book_form" model="ir.ui.view">
+        <field name="name">view.library.book.form</field>
+        <field name="model">library.book</field>
+        <field name="inherit_id" ref=""/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='']" position="after">
+            </xpath>
+        </field>
+    </record>
+
+
+    <!-- View library.book list -->
+    <record id="view_library_book_list" model="ir.ui.view">
+        <field name="name">view.library.book.list</field>
+        <field name="model">library.book</field>
+        <field name="inherit_id" ref=""/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='']" position="after">
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
