@@ -14,7 +14,7 @@ services:
     ports:
       - "8069:8069"
     volumes:
-      - ./addons:/mnt/extra-addons
+      - .:/mnt/extra-addons
       - ./config:/etc/odoo
     environment:
       HOST: db
